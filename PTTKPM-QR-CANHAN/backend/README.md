@@ -9,7 +9,7 @@ backend/
 ├── app/
 │   ├── main.py              # Khởi chạy FastAPI, CORS, /uploads, /api/v1/*
 │   ├── config.py            # Đọc cấu hình từ .env
-│   ├── db.py                # Engine MySQL + SessionLocal + get_db()
+│   ├── db.py                # Engine SQLite (WAL) + SessionLocal + get_db()
 │   ├── models.py            # SQLAlchemy 2.0 ORM khớp 100% schema.sql
 │   ├── qr_token.py          # Sinh & xác thực vé QR ký HMAC-SHA256 (không lưu token vào DB)
 │   ├── security.py          # Bcrypt, JWT (chỉ chứa sub=user_id), SHA-256 token
@@ -23,10 +23,10 @@ backend/
 │   └── routers/             # Thin HTTP routers (/api/v1/*)
 ├── sql/
 │   └── schema.sql           # 11 bảng + 7 chỉ mục + 2 View thống kê
-├── tests/                   # Bộ kiểm thử Pytest chạy trên MySQL thật (qr_event_test_db)
+├── tests/                   # Bộ kiểm thử Pytest chạy trên SQLite riêng (test_qr_event.db)
 ├── seed.py                  # Khởi tạo dữ liệu mẫu để thử trên Swagger UI
 ├── Dockerfile               # Đóng gói container API & Worker
-├── docker-compose.yml       # Khởi chạy trọn bộ MySQL 8 + API + Worker
+├── docker-compose.yml       # Khởi chạy API + Worker (SQLite lưu trong volume)
 ├── .env.example             # Mẫu cấu hình môi trường
 └── requirements.txt         # Danh sách thư viện Python
 ```
@@ -46,13 +46,15 @@ backend/
 | Bước 8: Rate limit (`slowapi`) & Phân quyền theo phạm vi | ✅ Đã xong | Đúng giới hạn mục 0 tài liệu API, CORS theo `FRONTEND_URL` |
 | Bước 9: Docker, dữ liệu mẫu (`seed.py`) & E2E Test | ✅ Đã xong | Trọn luồng từ tạo sự kiện tới xuất báo cáo |
 
-## 3. Hướng dẫn chạy Local (Windows PowerShell)
+## 3. Hướng dẫn chạy Local
+
+Xem hướng dẫn đầy đủ (Windows / Linux / macOS) tại `../HUONG_DAN_CHAY.md`. Tóm tắt:
 
 1. **Tạo file `.env`** từ `.env.example` (mặc định `DB_ENGINE=sqlite`, `SQLITE_PATH=qr_event.db`).
 2. **Tạo dữ liệu mẫu (tùy chọn – server cũng tự khởi tạo nếu `qr_event.db` chưa có):**
    ```powershell
-   cd PTTKPM-QR-CANHAN\backend
-   ..\..\venv\Scripts\python.exe seed.py
+   cd PTTKPM-QR-CANHAN/backend   # đã tạo venv + pip install -r requirements.txt
+   python seed.py
    ```
    Tài khoản mẫu (mật khẩu mặc định `QrEvent@2026`):
    - Admin: `admin@qrevent.vn`
@@ -61,18 +63,18 @@ backend/
    - Attendee: `attendee@qrevent.vn`
 3. **Chạy API Server:**
    ```powershell
-   ..\..\venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8000
+   python -m uvicorn app.main:app --reload --port 8000
    ```
    - Giao diện Web: `http://127.0.0.1:8000/web/`
    - Swagger UI: `http://127.0.0.1:8000/docs`
    - Health check: `http://127.0.0.1:8000/api/v1/health`
 4. **Chạy Worker nền (cửa sổ terminal riêng):**
    ```powershell
-   ..\..\venv\Scripts\python.exe -m app.worker
+   python -m app.worker
    ```
 5. **Chạy toàn bộ kiểm thử tự động (Pytest trên SQLite thật):**
    ```powershell
-   ..\..\venv\Scripts\python.exe -m pytest -v
+   python -m pytest -v
    ```
 
 ## 4. Chạy bằng Docker Compose

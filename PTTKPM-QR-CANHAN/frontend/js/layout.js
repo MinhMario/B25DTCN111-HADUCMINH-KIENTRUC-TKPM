@@ -94,7 +94,7 @@ function renderShell(user) {
         <span class="brand-mark">QR</span>
         <span>QR Event Attendance</span>
       </a>
-      <span id="backend-health-pill" class="health-pill hide-sm" title="Trạng thái kết nối Backend & MySQL">
+      <span id="backend-health-pill" class="health-pill hide-sm" title="Trạng thái kết nối Backend & CSDL SQLite">
         <span class="health-dot"></span>
         <span id="backend-health-text">Đang kiểm tra API...</span>
       </span>

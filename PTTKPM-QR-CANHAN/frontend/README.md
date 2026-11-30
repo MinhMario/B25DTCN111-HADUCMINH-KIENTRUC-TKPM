@@ -22,22 +22,24 @@ frontend/
     ├── config.js               # Cấu hình API_BASE_URL (http://127.0.0.1:8000/api/v1)
     ├── api.js                  # Axios client, Bearer JWT, xử lý lỗi {code, message}, upload & blob
     ├── utils.js                # escapeHtml, formatDateTime, statusBadge, modal, toast, phân trang
-    ├── layout.js               # Header + Sidebar động theo vai trò + Kiểm tra kết nối API/MySQL
+    ├── layout.js               # Header + Sidebar động theo vai trò + Kiểm tra kết nối API/SQLite
     └── pages/                  # Logic riêng cho từng màn hình
 ```
 
 ## 2. Cách khởi chạy (2 cách)
 
 ### Bước 1: Bật Backend FastAPI (bắt buộc)
-```powershell
-cd "F:\New folder\.vscode\API\PTTKPM-QR-CANHAN\backend"
-..\..\venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8000
+Xem hướng dẫn đầy đủ ở `../HUONG_DAN_CHAY.md`. Tóm tắt (đã tạo venv, cài thư viện và có `.env`):
+```bash
+cd PTTKPM-QR-CANHAN/backend
+python -m uvicorn app.main:app --reload --port 8000
 ```
 
 ### Bước 2: Mở Frontend
-- **Cách 1 (Không cần cài thêm tiện ích):** Mở trực tiếp trên trình duyệt tại địa chỉ:
-  `http://127.0.0.1:8000/web/`
-- **Cách 2 (Dùng VS Code Live Server):** Chuột phải vào `frontend/index.html` → **Open with Live Server** (`http://127.0.0.1:5500/index.html`). Backend đã bật sẵn CORS cho cả `127.0.0.1:5500` và `localhost:5500`.
+- **Cách 1 (Không cần cài thêm tiện ích):** mở trực tiếp trên trình duyệt tại `http://127.0.0.1:8000/web/`
+- **Cách 2 (Dùng VS Code Live Server):** chuột phải vào `frontend/index.html` → **Open with Live Server** (`http://127.0.0.1:5500/index.html`). Backend đã bật sẵn CORS cho cả `127.0.0.1:5500` và `localhost:5500`.
+
+> Frontend tải `axios` và `html5-qrcode` từ CDN nên máy cần có Internet.
 
 ## 3. Tài khoản mẫu để đăng nhập thử ngay
 

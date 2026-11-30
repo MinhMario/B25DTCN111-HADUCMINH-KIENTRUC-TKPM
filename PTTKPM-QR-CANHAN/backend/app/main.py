@@ -1,6 +1,7 @@
 """Điểm khởi chạy ứng dụng FastAPI – Hệ thống điểm danh sự kiện bằng QR (bản 2.2, SQLite)."""
 from __future__ import annotations
 
+import logging
 from contextlib import asynccontextmanager
 
 from fastapi import Depends, FastAPI, Response
@@ -19,6 +20,7 @@ from app.routers import admin, auth, checkin, events, registrations, reports
 from app.services.common import ensure_default_settings
 from seed import seed_if_empty
 
+logger = logging.getLogger("qr_event")
 _schema_initialized_urls: set[str] = set()
 
 
@@ -36,7 +38,7 @@ async def lifespan(_: FastAPI):
                 else:
                     ensure_default_settings(db)
     except Exception:
-        pass
+        logger.exception("Khởi tạo cơ sở dữ liệu thất bại; API có thể không hoạt động đúng.")
     yield
 
 
