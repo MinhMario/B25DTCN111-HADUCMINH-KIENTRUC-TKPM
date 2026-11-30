@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đăng nhập & Tài khoản – QR Event Attendance</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body data-root="../">
+  <div class="app-shell">
+    <header id="app-header" class="app-header"></header>
+    <aside id="app-sidebar" class="app-sidebar"></aside>
+    <main id="page-root" class="app-main">
+      <div class="auth-wrap">
+        <div class="card">
+          <div class="tabs" role="tablist">
+            <button type="button" class="tab-btn active" data-auth-tab="login">Đăng nhập</button>
+            <button type="button" class="tab-btn" data-auth-tab="register">Đăng ký</button>
+            <button type="button" class="tab-btn" data-auth-tab="verify">Xác thực Email</button>
+            <button type="button" class="tab-btn" data-auth-tab="forgot">Quên mật khẩu</button>
+          </div>
+
+          <!-- Tab 1: Login -->
+          <section id="pane-login">
+            <form id="form-login" class="form-grid" style="grid-template-columns:1fr;">
+              <div class="form-group">
+                <label for="login-email">Email</label>
+                <input id="login-email" class="input" type="email" required autocomplete="username" placeholder="attendee@qrevent.vn" />
+              </div>
+              <div class="form-group">
+                <label for="login-password">Mật khẩu</label>
+                <input id="login-password" class="input" type="password" required autocomplete="current-password" placeholder="••••••••" />
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;">Đăng nhập hệ thống</button>
+            </form>
+
+            <div style="margin-top:1.25rem;padding-top:1rem;border-top:1px solid var(--border-default);">
+              <p class="form-hint" style="margin:0 0 0.5rem;font-weight:600;">Điền nhanh tài khoản mẫu (seed.py):</p>
+              <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+                <button type="button" class="btn btn-sm" data-demo="admin@qrevent.vn">Admin</button>
+                <button type="button" class="btn btn-sm" data-demo="organizer@qrevent.vn">Organizer</button>
+                <button type="button" class="btn btn-sm" data-demo="staff@qrevent.vn">Staff</button>
+                <button type="button" class="btn btn-sm" data-demo="attendee@qrevent.vn">Attendee</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Tab 2: Register -->
+          <section id="pane-register" hidden>
+            <form id="form-register" class="form-grid" style="grid-template-columns:1fr;">
+              <div class="form-group">
+                <label for="reg-name">Họ và tên *</label>
+                <input id="reg-name" class="input" type="text" required maxlength="100" placeholder="Nguyễn Văn A" />
+              </div>
+              <div class="form-group">
+                <label for="reg-email">Email *</label>
+                <input id="reg-email" class="input" type="email" required placeholder="sinhvien@stu.ptit.edu.vn" />
+              </div>
+              <div class="form-group">
+                <label for="reg-password">Mật khẩu (tối thiểu 6 ký tự) *</label>
+                <input id="reg-password" class="input" type="password" required minlength="6" />
+              </div>
+              <div class="form-group">
+                <label for="reg-phone">Số điện thoại</label>
+                <input id="reg-phone" class="input" type="tel" maxlength="15" placeholder="0912345678" />
+              </div>
+              <div class="form-group">
+                <label for="reg-code">Mã sinh viên / Mã nhân sự</label>
+                <input id="reg-code" class="input" type="text" maxlength="30" placeholder="B25DTCN111" />
+              </div>
+              <div class="form-group">
+                <label for="reg-org">Đơn vị / Trường</label>
+                <input id="reg-org" class="input" type="text" maxlength="150" placeholder="PTIT" />
+              </div>
+              <button type="submit" class="btn btn-primary">Tạo tài khoản Attendee</button>
+            </form>
+          </section>
+
+          <!-- Tab 3: Verify Email -->
+          <section id="pane-verify" hidden>
+            <div id="verify-dev-banner"></div>
+            <form id="form-verify" class="form-grid" style="grid-template-columns:1fr;">
+              <div class="form-group">
+                <label for="ver-token">Mã token xác thực (nhận qua email)</label>
+                <input id="ver-token" class="input mono" type="text" required placeholder="Nhập chuỗi token..." />
+              </div>
+              <button type="submit" class="btn btn-primary">Kích hoạt tài khoản</button>
+            </form>
+            <hr style="border:none;border-top:1px solid var(--border-default);margin:1.25rem 0;" />
+            <form id="form-resend-verify" class="form-grid" style="grid-template-columns:1fr;">
+              <div class="form-group">
+                <label for="resend-email">Chưa nhận được mã? Nhập email để gửi lại</label>
+                <input id="resend-email" class="input" type="email" required placeholder="email@example.com" />
+              </div>
+              <button type="submit" class="btn">Gửi lại email xác thực</button>
+            </form>
+          </section>
+
+          <!-- Tab 4: Forgot & Reset Password -->
+          <section id="pane-forgot" hidden>
+            <div id="forgot-dev-banner"></div>
+            <form id="form-forgot" class="form-grid" style="grid-template-columns:1fr;">
+              <div class="form-group">
+                <label for="forgot-email">Bước 1: Nhập email để nhận token đặt lại</label>
+                <input id="forgot-email" class="input" type="email" required placeholder="email@example.com" />
+              </div>
+              <button type="submit" class="btn">Yêu cầu mã đặt lại mật khẩu</button>
+            </form>
+            <hr style="border:none;border-top:1px solid var(--border-default);margin:1.25rem 0;" />
+            <form id="form-reset" class="form-grid" style="grid-template-columns:1fr;">
+              <div class="form-group">
+                <label for="reset-token">Bước 2: Mã token đặt lại mật khẩu</label>
+                <input id="reset-token" class="input mono" type="text" required placeholder="Nhập token từ email..." />
+              </div>
+              <div class="form-group">
+                <label for="reset-pw">Mật khẩu mới (tối thiểu 6 ký tự)</label>
+                <input id="reset-pw" class="input" type="password" required minlength="6" />
+              </div>
+              <button type="submit" class="btn btn-primary">Đặt lại mật khẩu mới</button>
+            </form>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/axios@1.7.7/dist/axios.min.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/pages/login.js"></script>
+</body>
+</html>

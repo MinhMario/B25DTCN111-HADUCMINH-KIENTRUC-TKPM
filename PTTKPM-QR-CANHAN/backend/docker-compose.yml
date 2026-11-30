@@ -1,0 +1,45 @@
+services:
+  app:
+    build: .
+    container_name: qrevent-api
+    restart: unless-stopped
+    environment:
+      DB_ENGINE: sqlite
+      SQLITE_PATH: /app/data/qr_event.db
+      JWT_SECRET_KEY: "${JWT_SECRET_KEY:-change_this_jwt_secret_in_production_env}"
+      QR_SECRET_KEY: "${QR_SECRET_KEY:-change_this_qr_secret_in_production_env}"
+      FRONTEND_URL: "${FRONTEND_URL:-http://127.0.0.1:5500,http://localhost:5500,http://127.0.0.1:8000,http://localhost:8000}"
+      SMTP_HOST: "${SMTP_HOST:-}"
+      SMTP_PORT: "${SMTP_PORT:-587}"
+      SMTP_USER: "${SMTP_USER:-}"
+      SMTP_PASSWORD: "${SMTP_PASSWORD:-}"
+      SMTP_FROM: "${SMTP_FROM:-noreply@qrevent.vn}"
+    ports:
+      - "8000:8000"
+    volumes:
+      - qrevent_sqlite_data:/app/data
+      - qrevent_uploads:/app/uploads
+
+  worker:
+    build: .
+    container_name: qrevent-worker
+    restart: unless-stopped
+    command: ["python", "-m", "app.worker"]
+    depends_on:
+      - app
+    environment:
+      DB_ENGINE: sqlite
+      SQLITE_PATH: /app/data/qr_event.db
+      JWT_SECRET_KEY: "${JWT_SECRET_KEY:-change_this_jwt_secret_in_production_env}"
+      QR_SECRET_KEY: "${QR_SECRET_KEY:-change_this_qr_secret_in_production_env}"
+      SMTP_HOST: "${SMTP_HOST:-}"
+      SMTP_PORT: "${SMTP_PORT:-587}"
+      SMTP_USER: "${SMTP_USER:-}"
+      SMTP_PASSWORD: "${SMTP_PASSWORD:-}"
+      SMTP_FROM: "${SMTP_FROM:-noreply@qrevent.vn}"
+    volumes:
+      - qrevent_sqlite_data:/app/data
+
+volumes:
+  qrevent_sqlite_data:
+  qrevent_uploads:

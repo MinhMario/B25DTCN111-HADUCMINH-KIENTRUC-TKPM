@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sự kiện công khai – QR Event Attendance</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-root="./">
+  <div class="app-shell">
+    <header id="app-header" class="app-header"></header>
+    <aside id="app-sidebar" class="app-sidebar"></aside>
+    <main id="page-root" class="app-main">
+      <div id="role-shortcut-banner"></div>
+
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Khám phá sự kiện</h1>
+          <p class="page-subtitle">Tìm kiếm, đăng ký tham dự trực tuyến và nhận vé điện tử QR tức thì.</p>
+        </div>
+      </div>
+
+      <form id="filter-form" class="filter-bar">
+        <div class="form-group" style="flex:2;min-width:200px;">
+          <label for="f-q">Từ khóa</label>
+          <input id="f-q" class="input" type="search" placeholder="Tên sự kiện hoặc địa điểm..." />
+        </div>
+        <div class="form-group" style="min-width:160px;">
+          <label for="f-status">Trạng thái</label>
+          <select id="f-status" class="input">
+            <option value="">Tất cả (Đang mở)</option>
+            <option value="Upcoming">Sắp diễn ra</option>
+            <option value="Ongoing">Đang diễn ra</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="f-from">Từ ngày</label>
+          <input id="f-from" class="input" type="datetime-local" />
+        </div>
+        <div class="form-group">
+          <label for="f-to">Đến ngày</label>
+          <input id="f-to" class="input" type="datetime-local" />
+        </div>
+        <div style="display:flex;gap:0.5rem;">
+          <button type="submit" class="btn btn-primary">Lọc sự kiện</button>
+          <button type="button" id="btn-reset-filter" class="btn">Đặt lại</button>
+        </div>
+      </form>
+
+      <div id="events-container" class="event-grid"></div>
+      <div id="events-pagination" class="pagination"></div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/axios@1.7.7/dist/axios.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/pages/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hồ sơ cá nhân & Mật khẩu – QR Event Attendance</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body data-root="../">
+  <div class="app-shell">
+    <header id="app-header" class="app-header"></header>
+    <aside id="app-sidebar" class="app-sidebar"></aside>
+    <main id="page-root" class="app-main">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Hồ sơ cá nhân & Bảo mật</h1>
+          <p class="page-subtitle">Cập nhật thông tin liên hệ và thay đổi mật khẩu đăng nhập.</p>
+        </div>
+      </div>
+
+      <div id="force-pw-alert" class="alert alert-warning" hidden>
+        <strong>Yêu cầu bắt buộc:</strong> Tài khoản của bạn đang sử dụng mật khẩu tạm do Quản trị viên cấp. Vui lòng đổi mật khẩu mới bên dưới trước khi sử dụng hệ thống.
+      </div>
+
+      <div class="form-grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr));align-items:start;">
+        <div id="profile-card" class="card">
+          <div class="card-header">
+            <h2 class="card-title">Thông tin tài khoản</h2>
+            <span id="profile-role-badge"></span>
+          </div>
+          <form id="form-profile" class="form-grid" style="grid-template-columns:1fr;">
+            <div class="form-group">
+              <label for="pf-email">Email đăng nhập</label>
+              <input id="pf-email" class="input" type="email" disabled />
+            </div>
+            <div class="form-group">
+              <label for="pf-name">Họ và tên *</label>
+              <input id="pf-name" class="input" type="text" required maxlength="100" />
+            </div>
+            <div class="form-group">
+              <label for="pf-phone">Số điện thoại</label>
+              <input id="pf-phone" class="input" type="tel" maxlength="15" />
+            </div>
+            <div class="form-group">
+              <label for="pf-code">Mã sinh viên / Mã nhân sự</label>
+              <input id="pf-code" class="input" type="text" maxlength="30" />
+            </div>
+            <div class="form-group">
+              <label for="pf-org">Đơn vị / Trường</label>
+              <input id="pf-org" class="input" type="text" maxlength="150" />
+            </div>
+            <button type="submit" class="btn btn-primary">Lưu thay đổi hồ sơ</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Đổi mật khẩu</h2>
+          </div>
+          <form id="form-change-pw" class="form-grid" style="grid-template-columns:1fr;">
+            <div class="form-group">
+              <label for="pw-current">Mật khẩu hiện tại *</label>
+              <input id="pw-current" class="input" type="password" required />
+            </div>
+            <div class="form-group">
+              <label for="pw-new">Mật khẩu mới (tối thiểu 6 ký tự) *</label>
+              <input id="pw-new" class="input" type="password" required minlength="6" />
+            </div>
+            <div class="form-group">
+              <label for="pw-confirm">Nhập lại mật khẩu mới *</label>
+              <input id="pw-confirm" class="input" type="password" required minlength="6" />
+            </div>
+            <button type="submit" class="btn btn-primary">Cập nhật mật khẩu</button>
+          </form>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/axios@1.7.7/dist/axios.min.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/pages/profile.js"></script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trạm Điểm Danh QR (Staff) – QR Event Attendance</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body data-root="../">
+  <div class="app-shell">
+    <header id="app-header" class="app-header"></header>
+    <aside id="app-sidebar" class="app-sidebar"></aside>
+    <main id="page-root" class="app-main">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Trạm Điểm Danh Sự Kiện (Staff)</h1>
+          <p class="page-subtitle">Quét mã QR thời gian thực, lưu hàng đợi khi mất mạng và điểm danh thủ công có ghi chú.</p>
+        </div>
+      </div>
+
+      <!-- Thanh chọn sự kiện được phân công & Cổng trực -->
+      <div class="filter-bar">
+        <div class="form-group" style="flex:2;min-width:240px;">
+          <label for="st-event-select">Sự kiện được phân công *</label>
+          <select id="st-event-select" class="input"></select>
+        </div>
+        <div class="form-group" style="min-width:160px;">
+          <label for="st-gate">Cổng / Bàn trực</label>
+          <input id="st-gate" class="input" type="text" value="Cổng A" maxlength="50" />
+        </div>
+        <div class="form-group" style="justify-content:center;">
+          <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;padding-top:1.35rem;">
+            <input type="checkbox" id="chk-offline-mode" />
+            <span>Chế độ Offline (Lưu máy chờ đồng bộ)</span>
+          </label>
+        </div>
+      </div>
+
+      <div id="staff-workspace">
+        <div class="tabs">
+          <button type="button" class="tab-btn active" data-st-tab="scan">Quét QR & Đồng bộ Offline</button>
+          <button type="button" class="tab-btn" data-st-tab="manual">Tra cứu & Điểm danh thủ công</button>
+          <button type="button" class="tab-btn" data-st-tab="dashboard">Dashboard ca trực & Lịch sử</button>
+        </div>
+
+        <!-- Tab 1: Quét QR & Hàng đợi Offline -->
+        <section id="st-pane-scan">
+          <div class="form-grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr));align-items:start;">
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Quét mã vé QR (ST_QĐ01, ST_QĐ02)</h2>
+                <div style="display:flex;gap:0.4rem;">
+                  <button type="button" id="btn-cam-start" class="btn btn-sm btn-primary">Bật Camera</button>
+                  <button type="button" id="btn-cam-stop" class="btn btn-sm" disabled>Tắt Camera</button>
+                </div>
+              </div>
+
+              <div id="qr-reader" style="width:100%;border-radius:var(--radius-md);overflow:hidden;margin-bottom:0.75rem;"></div>
+
+              <div class="form-group" style="margin-bottom:0.75rem;">
+                <label for="qr-image-file">Hoặc chọn ảnh vé QR (.png/.jpg) để quét</label>
+                <input id="qr-image-file" class="input" type="file" accept="image/*" />
+              </div>
+
+              <form id="form-token-scan" style="display:flex;gap:0.5rem;">
+                <input id="qr-token-input" class="input mono" type="text" required placeholder="Dán mã QR1.123.abcdef... hoặc dùng súng bắn mã vạch" aria-label="Chuỗi token QR" />
+                <button type="submit" class="btn btn-primary">Kiểm tra vé</button>
+              </form>
+
+              <div id="scan-result-banner" role="status" aria-live="assertive"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Hàng đợi Offline (<span id="offline-count">0</span>)</h2>
+                <div style="display:flex;gap:0.4rem;">
+                  <button type="button" id="btn-sync-now" class="btn btn-sm btn-success">Đồng bộ lên Server</button>
+                  <button type="button" id="btn-clear-offline" class="btn btn-sm btn-danger">Xóa hàng đợi</button>
+                </div>
+              </div>
+              <p class="form-hint" style="margin-top:0;">
+                Khi bật Chế độ Offline hoặc mất kết nối mạng, mỗi lượt quét được gắn UUID <code>client_scan_id</code> và giờ máy để gửi đồng bộ qua <code>POST /checkin/sync</code>.
+              </p>
+              <div id="offline-queue-box" class="table-wrap"></div>
+              <div id="sync-results-box" style="margin-top:0.75rem;"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab 2: Tra cứu người tham dự & Điểm danh thủ công -->
+        <section id="st-pane-manual" hidden>
+          <div class="filter-bar">
+            <div class="form-group" style="flex:2;min-width:200px;">
+              <label for="att-q">Tìm theo họ tên hoặc email</label>
+              <input id="att-q" class="input" type="search" placeholder="Nguyễn Văn A..." />
+            </div>
+            <div class="form-group">
+              <label for="att-st">Trạng thái</label>
+              <select id="att-st" class="input">
+                <option value="">Tất cả hợp lệ</option>
+                <option value="Registered">Chưa điểm danh (Registered)</option>
+                <option value="Checked_in">Đã điểm danh (Checked_in)</option>
+              </select>
+            </div>
+            <button type="button" id="btn-search-att" class="btn btn-primary">Tra cứu</button>
+          </div>
+
+          <div class="card">
+            <div id="st-attendees-table" class="table-wrap"></div>
+            <div id="st-attendees-pg" class="pagination"></div>
+          </div>
+        </section>
+
+        <!-- Tab 3: Dashboard ca trực & Lịch sử -->
+        <section id="st-pane-dashboard" hidden>
+          <div style="display:flex;justify-content:flex-end;margin-bottom:0.75rem;">
+            <button type="button" id="btn-st-refresh-dash" class="btn btn-sm">↻ Cập nhật số liệu</button>
+          </div>
+          <div id="st-dash-cards" class="stats-grid"></div>
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Lịch sử điểm danh gần nhất</h2>
+            </div>
+            <div id="st-checkins-table" class="table-wrap"></div>
+            <div id="st-checkins-pg" class="pagination"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/axios@1.7.7/dist/axios.min.js"></script>
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/pages/staff-checkin.js"></script>
+</body>
+</html>

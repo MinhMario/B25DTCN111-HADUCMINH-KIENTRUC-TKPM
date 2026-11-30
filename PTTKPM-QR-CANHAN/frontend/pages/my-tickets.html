@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vé QR & Lịch sử tham dự – QR Event Attendance</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body data-root="../">
+  <div class="app-shell">
+    <header id="app-header" class="app-header"></header>
+    <aside id="app-sidebar" class="app-sidebar"></aside>
+    <main id="page-root" class="app-main">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Sự kiện đã đăng ký & Vé điện tử QR</h1>
+          <p class="page-subtitle">Quản lý đăng ký tham dự, tải mã QR điểm danh và tra cứu lịch sử tham dự của bạn.</p>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button type="button" class="tab-btn active" data-tab="regs">Đăng ký của tôi</button>
+        <button type="button" class="tab-btn" data-tab="attendance">Lịch sử đã điểm danh</button>
+      </div>
+
+      <section id="sec-regs">
+        <div class="filter-bar">
+          <div class="form-group" style="min-width:200px;">
+            <label for="reg-status-filter">Lọc trạng thái</label>
+            <select id="reg-status-filter" class="input">
+              <option value="">Tất cả trạng thái</option>
+              <option value="Registered">Đã đăng ký (Có vé QR)</option>
+              <option value="Pending">Chờ phê duyệt</option>
+              <option value="Waitlisted">Danh sách chờ</option>
+              <option value="Checked_in">Đã điểm danh</option>
+              <option value="Rejected">Bị từ chối</option>
+              <option value="Cancelled">Đã hủy</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card">
+          <div id="my-regs-table" class="table-wrap"></div>
+          <div id="my-regs-pg" class="pagination"></div>
+        </div>
+      </section>
+
+      <section id="sec-attendance" hidden>
+        <div class="card">
+          <div id="my-att-table" class="table-wrap"></div>
+          <div id="my-att-pg" class="pagination"></div>
+        </div>
+      </section>
+
+      <!-- Modal hiển thị Vé điện tử QR -->
+      <div id="modal-qr" class="modal-backdrop" hidden>
+        <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-qr-title">
+          <div class="modal-header">
+            <h3 id="modal-qr-title">Vé điện tử QR (AT_BM01)</h3>
+            <button type="button" class="btn btn-sm" data-close-modal>Đóng</button>
+          </div>
+          <div id="modal-qr-body"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/axios@1.7.7/dist/axios.min.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/pages/my-tickets.js"></script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản trị hệ thống (Admin) – QR Event Attendance</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body data-root="../">
+  <div class="app-shell">
+    <header id="app-header" class="app-header"></header>
+    <aside id="app-sidebar" class="app-sidebar"></aside>
+    <main id="page-root" class="app-main">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Bảng Quản Trị Hệ Thống (Admin)</h1>
+          <p class="page-subtitle">Quản lý tài khoản, phân quyền, tham số hệ thống, giám sát sự kiện và nhật ký kiểm toán.</p>
+        </div>
+        <div class="page-actions">
+          <button type="button" id="btn-admin-new-user" class="btn btn-primary">+ Cấp tài khoản nội bộ</button>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button type="button" class="tab-btn active" data-ad-tab="overview">Báo cáo tổng quan</button>
+        <button type="button" class="tab-btn" data-ad-tab="users">Tài khoản & Phân quyền</button>
+        <button type="button" class="tab-btn" data-ad-tab="events">Giám sát sự kiện</button>
+        <button type="button" class="tab-btn" data-ad-tab="settings">Tham số hệ thống</button>
+        <button type="button" class="tab-btn" data-ad-tab="audit">Nhật ký Audit Log</button>
+      </div>
+
+      <!-- Tab 1: Overview -->
+      <section id="ad-pane-overview">
+        <div class="filter-bar">
+          <div class="form-group">
+            <label for="ov-from">Từ thời điểm</label>
+            <input id="ov-from" class="input" type="datetime-local" />
+          </div>
+          <div class="form-group">
+            <label for="ov-to">Đến thời điểm</label>
+            <input id="ov-to" class="input" type="datetime-local" />
+          </div>
+          <button type="button" id="btn-load-overview" class="btn btn-primary">Thống kê</button>
+        </div>
+        <div id="ad-overview-cards" class="stats-grid"></div>
+        <div id="ad-overview-breakdown" class="card"></div>
+      </section>
+
+      <!-- Tab 2: Users -->
+      <section id="ad-pane-users" hidden>
+        <div class="filter-bar">
+          <div class="form-group" style="flex:2;min-width:200px;">
+            <label for="u-q">Tìm theo tên hoặc email</label>
+            <input id="u-q" class="input" type="search" placeholder="Nhập từ khóa..." />
+          </div>
+          <div class="form-group">
+            <label for="u-role">Vai trò</label>
+            <select id="u-role" class="input">
+              <option value="">Tất cả vai trò</option>
+              <option value="Admin">Admin</option>
+              <option value="Organizer">Organizer</option>
+              <option value="Staff">Staff</option>
+              <option value="Attendee">Attendee</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="u-status">Trạng thái</label>
+            <select id="u-status" class="input">
+              <option value="">Tất cả</option>
+              <option value="Active">Active</option>
+              <option value="Locked">Locked</option>
+            </select>
+          </div>
+          <button type="button" id="btn-filter-users" class="btn btn-primary">Lọc</button>
+        </div>
+        <div class="card">
+          <div id="ad-users-table" class="table-wrap"></div>
+          <div id="ad-users-pg" class="pagination"></div>
+        </div>
+      </section>
+
+      <!-- Tab 3: Events -->
+      <section id="ad-pane-events" hidden>
+        <div class="filter-bar">
+          <div class="form-group" style="flex:2;min-width:200px;">
+            <label for="ae-q">Từ khóa sự kiện</label>
+            <input id="ae-q" class="input" type="search" placeholder="Tên sự kiện, địa điểm..." />
+          </div>
+          <div class="form-group">
+            <label for="ae-status">Trạng thái</label>
+            <select id="ae-status" class="input">
+              <option value="">Mọi trạng thái</option>
+              <option value="Draft">Draft</option>
+              <option value="Upcoming">Upcoming</option>
+              <option value="Ongoing">Ongoing</option>
+              <option value="Completed">Completed</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+          </div>
+          <button type="button" id="btn-filter-ad-events" class="btn btn-primary">Tìm</button>
+        </div>
+        <div class="card">
+          <div id="ad-events-table" class="table-wrap"></div>
+          <div id="ad-events-pg" class="pagination"></div>
+        </div>
+      </section>
+
+      <!-- Tab 4: System Settings -->
+      <section id="ad-pane-settings" hidden>
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Tham số vận hành hệ thống (AD_QĐ04)</h2>
+          </div>
+          <div id="ad-settings-table" class="table-wrap"></div>
+        </div>
+      </section>
+
+      <!-- Tab 5: Audit Logs -->
+      <section id="ad-pane-audit" hidden>
+        <div class="filter-bar">
+          <div class="form-group">
+            <label for="al-action">Mã hành động (Action)</label>
+            <input id="al-action" class="input mono" type="text" placeholder="USER_LOCK, EVENT_CANCEL, CHECKIN_UNDO..." />
+          </div>
+          <div class="form-group">
+            <label for="al-uid">User ID</label>
+            <input id="al-uid" class="input mono" type="number" placeholder="1" />
+          </div>
+          <button type="button" id="btn-filter-audit" class="btn btn-primary">Tra cứu nhật ký</button>
+        </div>
+        <div class="card">
+          <div id="ad-audit-table" class="table-wrap"></div>
+          <div id="ad-audit-pg" class="pagination"></div>
+        </div>
+      </section>
+
+      <!-- Modal Tạo tài khoản Organizer / Staff / Admin -->
+      <div id="modal-create-user" class="modal-backdrop" hidden>
+        <div class="modal-box" role="dialog" aria-modal="true">
+          <div class="modal-header">
+            <h3>Cấp tài khoản nội bộ (AD_QĐ01)</h3>
+            <button type="button" class="btn btn-sm" data-close-modal>Đóng</button>
+          </div>
+          <form id="form-admin-create-user" class="form-grid" style="grid-template-columns:1fr;">
+            <div class="form-group">
+              <label for="cu-name">Họ và tên *</label>
+              <input id="cu-name" class="input" type="text" required maxlength="100" />
+            </div>
+            <div class="form-group">
+              <label for="cu-email">Email *</label>
+              <input id="cu-email" class="input" type="email" required />
+            </div>
+            <div class="form-group">
+              <label for="cu-phone">Số điện thoại</label>
+              <input id="cu-phone" class="input" type="tel" maxlength="15" />
+            </div>
+            <div class="form-group">
+              <label for="cu-role">Vai trò *</label>
+              <select id="cu-role" class="input">
+                <option value="Organizer">Organizer (Người tổ chức)</option>
+                <option value="Staff">Staff (Nhân viên điểm danh)</option>
+                <option value="Admin">Admin (Quản trị viên)</option>
+              </select>
+            </div>
+            <p class="form-hint" style="margin:0;">Hệ thống tự sinh mật khẩu tạm ngẫu nhiên, đặt cờ bắt buộc đổi mật khẩu lần đầu và gửi qua Email.</p>
+            <button type="submit" class="btn btn-primary">Tạo tài khoản</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Modal Xem chi tiết tài khoản -->
+      <div id="modal-user-detail" class="modal-backdrop" hidden>
+        <div class="modal-box" role="dialog" aria-modal="true">
+          <div class="modal-header">
+            <h3>Chi tiết tài khoản</h3>
+            <button type="button" class="btn btn-sm" data-close-modal>Đóng</button>
+          </div>
+          <div id="modal-user-detail-body"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/axios@1.7.7/dist/axios.min.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/pages/admin.js"></script>
+</body>
+</html>
